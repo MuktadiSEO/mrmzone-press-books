@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://books.mrmzone.com',
   tagline: 'Large print puzzle books that are easy on the eyes',
   description:
-    'Large print puzzle books for adults and seniors from MRM ZONE Press. Number search, sudoku, futoshiki and calcudoku, plus free printable puzzles.',
+    'Large print puzzle books for adults and seniors from MRM ZONE Press. Number search and calcudoku logic puzzles, plus free printable puzzles.',
   gumroad: 'https://muktadi.gumroad.com',
   // Amazon Associates: keep affiliateLive false until amazonTag is filled in.
   affiliateLive: false,

@@ -50,7 +50,7 @@ const raw: Omit<Book, 'cover' | 'samples'>[] = [
     goodFor: 'Word search fans who want a change, and anyone who prefers numbers to words.',
     specs: base('100', '114'),
     gumroadUrl: 'https://muktadi.gumroad.com/l/wymohe',
-    amazonUrl: '',
+    amazonUrl: 'https://www.amazon.com/dp/B0HV53P9P1',
     accent: '#12707a',
   },
   {
@@ -98,7 +98,7 @@ const raw: Omit<Book, 'cover' | 'samples'>[] = [
     goodFor: 'Puzzle lovers who enjoy a little mental arithmetic with their logic.',
     specs: base('100', '110'),
     gumroadUrl: 'https://muktadi.gumroad.com/l/gqjark',
-    amazonUrl: '',
+    amazonUrl: 'https://www.amazon.com/dp/B0HVCL7MP1',
     accent: '#16264a',
   },
   {
@@ -127,7 +127,8 @@ const raw: Omit<Book, 'cover' | 'samples'>[] = [
   },
 ];
 
-export const books: Book[] = raw.map((b) => ({
+// Only books whose paperback is live on Amazon are shown on the site.
+export const allBooks: Book[] = raw.map((b) => ({
   ...b,
   cover: img(b.slug, 'cover'),
   samples: [
@@ -135,5 +136,7 @@ export const books: Book[] = raw.map((b) => ({
     { src: img(b.slug, 'sample-2'), alt: `A solutions page from ${b.title}` },
   ],
 }));
+
+export const books: Book[] = allBooks.filter((b) => b.amazonUrl);
 
 export const getBook = (slug: string) => books.find((b) => b.slug === slug);
