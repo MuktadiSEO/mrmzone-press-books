@@ -6,8 +6,8 @@ export const SITE = {
     'Large print puzzle books for adults and seniors from MRM ZONE Press. Number search and calcudoku logic puzzles, plus free printable puzzles.',
   gumroad: 'https://muktadi.gumroad.com',
   // Amazon Associates: keep affiliateLive false until amazonTag is filled in.
-  affiliateLive: false,
-  amazonTag: '',
+  affiliateLive: true,
+  amazonTag: 'mrmzonebooks-20',
 };
 
 export function amazonLink(url: string): string {
