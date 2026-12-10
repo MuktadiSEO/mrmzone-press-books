@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import BookCard from '../../components/BookCard.astro';
+import { books } from '../../data/books';
+import { SITE, amazonLink } from '../../config';
+export function getStaticPaths() { return books.map((book) => ({ params: { slug: book.slug }, props: { book } })); }
+const { book } = Astro.props;
+const others = books.filter((b) => b.slug !== book.slug).slice(0, 3);
+const amazon = amazonLink(book.amazonUrl);
+const jsonld = { '@context': 'https://schema.org', '@type': 'Book', name: book.title, description: book.intro, author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name }, inLanguage: 'en', url: `${SITE.url}/books/${book.slug}` };
+---
+<Base title={book.title} description={`${book.title}: ${book.subtitle}. See sample pages and what is inside.`} type="book" jsonld={jsonld}>
+  <section class="section" style={`--bk:${book.accent}`}>
+    <div class="wrap">
+      <p class="crumbs"><a href="/books">Books</a> / {book.title}</p>
+      <div class="book-hero">
+        <Image class="cover" src={book.cover} alt={`Cover of ${book.title}`} width={800} loading="eager" />
+        <div>
+          <p class="eyebrow" style={`color:${book.accent}`}>{book.kind}</p>
+          <h1>{book.title}</h1>
+          <p class="lead">{book.subtitle}.</p>
+          <p>{book.intro}</p>
+          <div class="btn-row">
+            {amazon && <a class="btn accent" href={amazon} rel={SITE.affiliateLive ? 'sponsored nofollow noopener' : 'noopener'} target="_blank">View paperback on Amazon</a>}
+            <a class={amazon ? 'btn ghost' : 'btn accent'} href={book.gumroadUrl} rel="noopener" target="_blank">Get the printable PDF</a>
+            <a class="btn ghost" href="/free-puzzles">Try a free puzzle</a>
+          </div>
+          {!amazon && <p class="note" style="margin-top:0.9rem">The paperback edition is coming to Amazon soon. The printable PDF is available now.</p>}
+          {amazon && SITE.affiliateLive && <p class="note" style="margin-top:0.9rem">As an Amazon Associate we earn from qualifying purchases.</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style={`padding-top:0;--bk:${book.accent}`}>
+    <div class="wrap">
+      <h2>What is inside</h2>
+      <ul class="checks">{book.features.map((f) => <li>{f}</li>)}</ul>
+      <dl class="specs">{book.specs.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>Sample pages</h2>
+      <div class="samples">
+        {book.samples.map((s, i) => <figure><Image src={s.src} alt={s.alt} width={700} /><figcaption>{i === 0 ? 'A puzzle page' : 'A solutions page'}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div style="max-width:760px">
+        <h2>How it works</h2>
+        <p>{book.howItWorks}</p>
+        <h2>Who it is for</h2>
+        <p>{book.goodFor} It also makes a thoughtful gift for parents and grandparents.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>More books</h2>
+      <div class="book-grid">{others.map((b) => <BookCard book={b} />)}</div>
+    </div>
+  </section>
+</Base>

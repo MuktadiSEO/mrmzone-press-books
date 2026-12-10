@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BookCard from '../components/BookCard.astro';
+import { books } from '../data/books';
+import sampler from '../assets/site/free-sampler.jpg';
+---
+<Base title="Free Printable Large Print Puzzles" description="Download a free large print puzzle sampler: number search, futoshiki, calcudoku and very easy sudoku, with answers. Print at home on Letter or A4.">
+  <section class="section">
+    <div class="wrap free-grid">
+      <div>
+        <p class="eyebrow">Free printable</p>
+        <h1>Free large print puzzle sampler</h1>
+        <p class="lead">Four full-page puzzles and their answers in one PDF. No sign-up needed.</p>
+        <ul class="checks">
+          <li>A number search with bold 20pt digits</li>
+          <li>A futoshiki greater-than puzzle</li>
+          <li>A calcudoku math logic puzzle</li>
+          <li>A very easy 4x4 sudoku in giant print</li>
+          <li>An answer page for each puzzle</li>
+        </ul>
+        <div class="btn-row"><a class="btn accent" href="/downloads/free-large-print-puzzle-sampler.pdf" download>Download the free PDF</a></div>
+        <p class="note" style="margin-top:0.9rem">9 pages, PDF. Print at 100% size ("Actual size") on Letter or A4 paper. Free for personal use.</p>
+      </div>
+      <Image src={sampler} alt="The number search page from the free puzzle sampler" width={300} loading="eager" />
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>Enjoyed a puzzle? Get 100 more</h2>
+      <p class="lead">Each page in the sampler comes from one of these books.</p>
+      <div class="book-grid">{books.map((b) => <BookCard book={b} />)}</div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { getBook } from '../../data/books';
+import { SITE } from '../../config';
+export async function getStaticPaths() { return (await getCollection('blog')).map((post) => ({ params: { slug: post.id }, props: { post } })); }
+const { post } = Astro.props;
+const { Content } = await render(post);
+const book = post.data.book ? getBook(post.data.book) : undefined;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const jsonld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: (post.data.updated ?? post.data.date).toISOString(), author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name }, mainEntityOfPage: `${SITE.url}/blog/${post.id}` };
+---
+<Base title={post.data.title} description={post.data.description} type="article" jsonld={jsonld}>
+  <article class="section">
+    <div class="narrow">
+      <p class="crumbs"><a href="/blog">Blog</a> / <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time></p>
+      <h1>{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+      <div class="btn-row" style="margin-bottom:2rem"><a class="btn accent" href="/free-puzzles">Get the free puzzle PDF</a></div>
+      <div class="prose"><Content /></div>
+      {book && (
+        <div class="callout">
+          <Image src={book.cover} alt={`Cover of ${book.title}`} width={240} />
+          <div><h3>{book.title}</h3><p>{book.subtitle}.</p><a class="btn" href={`/books/${book.slug}`}>See the book</a></div>
+        </div>
+      )}
+    </div>
+  </article>
+</Base>

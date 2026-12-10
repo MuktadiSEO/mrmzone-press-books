@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config';
+interface Props { title: string; description?: string; path?: string; image?: string; type?: string; jsonld?: object }
+const { title, description = SITE.description, path = Astro.url.pathname, image = '/og.jpg', type = 'website', jsonld } = Astro.props;
+const canonical = new URL(path === '/' ? '/' : path.replace(/\/$/, ''), SITE.url).href;
+const fullTitle = path === '/' ? title : `${title} | ${SITE.name}`;
+const nav = [ ['/books', 'Books'], ['/free-puzzles', 'Free puzzles'], ['/blog', 'Blog'], ['/about', 'About'] ];
+const here = Astro.url.pathname.replace(/\.html$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, SITE.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fbf6ec" />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          {SITE.name}
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map(([href, label]) => <a href={href} aria-current={here === href || here.startsWith(href + '/') ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="cols">
+          <div><strong>{SITE.name}</strong><br />{SITE.tagline}.</div>
+          <nav aria-label="Footer">
+            <a href="/books">Books</a><a href="/free-puzzles">Free puzzles</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy</a>
+            {SITE.affiliateLive && <a href="/affiliate-disclosure">Affiliate disclosure</a>}
+          </nav>
+        </div>
+        {SITE.affiliateLive && <p class="small">As an Amazon Associate we earn from qualifying purchases.</p>}
+        <p class="small">&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved. Website by <a href="https://mrmzone.com">MRM ZONE</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>

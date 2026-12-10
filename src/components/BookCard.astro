@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import type { Book } from '../data/books';
+interface Props { book: Book }
+const { book } = Astro.props;
+---
+<a class="book-card" href={`/books/${book.slug}`} style={`--bk:${book.accent}`}>
+  <Image src={book.cover} alt={`Cover of ${book.title}`} width={480} />
+  <span class="kind">{book.kind}</span>
+  <h3>{book.title}</h3>
+  <p>{book.hook}</p>
+</a>

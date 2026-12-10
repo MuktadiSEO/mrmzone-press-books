@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookCard from '../../components/BookCard.astro';
+import { books } from '../../data/books';
+---
+<Base title="Large Print Puzzle Books" description="All MRM ZONE Press large print puzzle books: number search, futoshiki, calcudoku and very easy sudoku. See what is inside each one.">
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">The books</p>
+      <h1>Large print puzzle books</h1>
+      <p class="lead">Every book has 100 puzzles, one per page, with complete solutions. Open a book to see sample pages and what is inside.</p>
+      <div class="book-grid">{books.map((b) => <BookCard book={b} />)}</div>
+    </div>
+  </section>
+</Base>

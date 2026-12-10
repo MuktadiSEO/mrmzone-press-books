@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Base title="Blog: Free Printable Puzzles and Solving Tips" description="Free printable large print puzzles and simple solving tips from MRM ZONE Press.">
+  <section class="section">
+    <div class="narrow">
+      <p class="eyebrow">Blog</p>
+      <h1>Free puzzles and solving tips</h1>
+      <div class="post-list">
+        {posts.map((p) => <a class="post-item" href={`/blog/${p.id}`}><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time><h3>{p.data.title}</h3><p>{p.data.description}</p></a>)}
+      </div>
+    </div>
+  </section>
+</Base>
