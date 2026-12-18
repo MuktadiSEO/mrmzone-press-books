@@ -74,7 +74,7 @@ const raw: Omit<Book, 'cover' | 'samples'>[] = [
     goodFor: 'Sudoku solvers who want a fresh kind of logic puzzle.',
     specs: base('100', '111'),
     gumroadUrl: 'https://muktadi.gumroad.com/l/mmxewg',
-    amazonUrl: '',
+    amazonUrl: 'https://www.amazon.com/dp/B0HVKDHY9V',
     accent: '#c62828',
   },
   {
@@ -122,7 +122,7 @@ const raw: Omit<Book, 'cover' | 'samples'>[] = [
     goodFor: 'Beginners, and anyone who finds standard 9x9 sudoku too small or too long.',
     specs: base('100', '110'),
     gumroadUrl: 'https://muktadi.gumroad.com/l/wmclhl',
-    amazonUrl: '',
+    amazonUrl: 'https://www.amazon.com/dp/B0HVT3Y7KB',
     accent: '#5b2a86',
   },
 ];
