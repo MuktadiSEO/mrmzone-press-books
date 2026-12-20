@@ -125,6 +125,54 @@ const raw: Omit<Book, 'cover' | 'samples'>[] = [
     amazonUrl: 'https://www.amazon.com/dp/B0HVT3Y7KB',
     accent: '#5b2a86',
   },
+  {
+    slug: 'missing-vowels-word-search',
+    title: 'Missing Vowels Word Search Large Print',
+    subtitle: '60 themed puzzles for adults and seniors - work out the word, then find it',
+    kind: 'Word search',
+    hook: 'A word search with a twist: the vowels have gone missing.',
+    intro:
+      'Every word in the list has lost its vowels. First you work out what the word is, then you hunt for it in the grid. It is two puzzles in one, and a gentle workout for memory and vocabulary.',
+    features: [
+      '60 themed puzzles, one per page',
+      'Large print: bold 20pt letters in a clear, well-spaced grid',
+      'Friendly themes: food, travel, nature, home, weather and more',
+      'Three levels: Easy, Medium and Hard',
+      'Over 800 words to work out and find',
+      'Full solutions at the back',
+    ],
+    howItWorks:
+      'Read each clue, such as BRD or CFF, and work out the full word. Then find it in the grid. Easy puzzles run across and down, Medium adds diagonals, and Hard uses all eight directions.',
+    goodFor: 'Word search fans who want something new, and anyone who enjoys a vocabulary challenge.',
+    specs: base('60', '78'),
+    gumroadUrl: 'https://muktadi.gumroad.com/l/riotzxn',
+    amazonUrl: 'https://www.amazon.com/dp/B0HWSZHBBH',
+    accent: '#c8462f',
+  },
+  {
+    slug: 'coffee-tea-word-search',
+    title: 'Coffee & Tea Word Search Large Print',
+    subtitle: '60 cosy themed puzzles for adults and seniors - cafes, bakery and breakfast',
+    kind: 'Word search',
+    hook: 'Pour a cup. Pick up a pencil.',
+    intro:
+      'Sixty relaxing word searches for anyone who loves a good cup of coffee or tea. Every puzzle has a warm, friendly theme, from the coffee menu and types of tea to the bakery counter and a cosy afternoon.',
+    features: [
+      '60 themed puzzles, one per page',
+      'Large print: bold 20pt letters in a clear grid',
+      'Themes: coffee, tea, cafes, bakery, breakfast and more',
+      'Three levels: Easy, Medium and Hard',
+      'Over 800 words to find',
+      'Full solutions at the back',
+    ],
+    howItWorks:
+      'Find each word from the list hidden in the grid and circle it. Easy puzzles run across and down, Medium adds diagonals, and Hard uses all eight directions, including backwards.',
+    goodFor: 'Coffee lovers, tea drinkers and anyone who wants a calm, cosy puzzle break.',
+    specs: base('60', '78'),
+    gumroadUrl: 'https://muktadi.gumroad.com/l/ixcplv',
+    amazonUrl: 'https://www.amazon.com/dp/B0HWV1LKBR',
+    accent: '#4a2c1a',
+  },
 ];
 
 // Only books whose paperback is live on Amazon are shown on the site.
